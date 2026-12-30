@@ -10,13 +10,17 @@ Demostración para revisión del cliente. No reemplaza al sitio oficial, https:/
 | `index.html`, `assets/` | Portada: servicios, asesor, cursos, simulador, catálogo y contacto |
 | `aula/` | Curso de fotogrametría: módulos, laboratorios, evaluaciones y paneles |
 
-## Alcance de la demostración
+## Cuentas y datos
 
-- Los perfiles y el avance se guardan en el navegador (`localStorage`). No hay contraseñas ni servidor, y el contenido no está protegido.
-- Antes de usarla con alumnos hay que conectar un servicio con autenticación y base de datos.
+- El aula usa Supabase: ingreso con correo y contraseña, avance por alumno y avisos del relator.
+- Para crear una cuenta se necesita un código del curso. Hay uno para alumnos y otro para relatores. En la base solo se guarda su hash.
+- Cada alumno ve solo su avance y el relator ve el de todos. Las reglas están en `supabase/migrations/` y la creación de cuentas en `supabase/functions/cuenta/`.
+- La clave `sb_publishable_` del código es pública por diseño.
+- El sitio es estático: las páginas de los módulos y las guías se pueden abrir con su dirección directa, aunque el aula pida ingresar.
+- Falta la recuperación de contraseña por correo, que requiere un servidor de correo propio.
 - Los drones se cotizan por WhatsApp. No hay carro de compras ni precios.
 
-Sitio estático, sin dependencias. Para verlo en local: `python -m http.server`.
+Para verlo en local: `python -m http.server`.
 
 ## Créditos
 
