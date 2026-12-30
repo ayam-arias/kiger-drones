@@ -373,7 +373,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero-logo{width:210px;margin-left:-6px}
 .topbar{background:#062F44;border-bottom:3px solid var(--yellow)}
 .topbar .brand span{color:#fff}.topbar .brand small{color:#cfe0e6}
-.nav a{color:#fff}.nav a small{color:var(--yellow)}
+.nav{gap:0}.nav a{color:#fff}@media(min-width:1281px){.nav a{padding:7px 6px}}.nav a small{color:var(--yellow)}
 .nav a:hover,.nav a.on{background:rgba(255,255,255,.12);color:var(--yellow)}
 .menu-btn{background:var(--yellow);color:var(--navy-d)}
 @media(max-width:1180px){.nav{background:#062F44}}
